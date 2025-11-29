@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Web móvil - Cancún</title>
+<style>
+  :root{
+    --blue:#0b68d7;
+    --yellow:#ffd759;
+    --red:#ff4b4b;
+    --green:#3ee06a;
+    --soft:#f8f8f8;
+  }
+  html,body{
+    margin:0; padding:0; height:100%; font-family:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    -webkit-tap-highlight-color: transparent;
+    background:var(--soft);
+  }
+  /* Container heights: top 20%, middle 60%, bottom 20% */
+  .top{ height:20vh; background:var(--blue); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .banner{
+    width:86%; max-width:900px; height:80%; display:flex; align-items:center; justify-content:center;
+    border-radius:12px; overflow:hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.03));
+    position:relative;
+  }
+  .banner img{
+    width:120%; height:120%; object-fit:cover; transform: translateX(-10%);
+    animation: floatX 10s ease-in-out infinite alternate;
+    pointer-events:none;
+  }
+  @keyframes floatX{
+    from{ transform: translateX(-10%) translateY(0) scale(1.02); }
+    to{ transform: translateX(10%) translateY(-2%) scale(1.03); }
+  }
+
+  .middle{ height:60vh; background:var(--yellow); display:flex; align-items:center; justify-content:center; padding:12px; box-sizing:border-box; }
+  .buttons-row{ display:flex; gap:18px; width:100%; max-width:420px; justify-content:space-around; align-items:center; }
+
+  /* 3D-style GIF-like buttons (we use CSS to simulate) */
+  .link-btn{
+    width:110px; height:110px; border-radius:18px; display:flex; align-items:center; justify-content:center;
+    text-decoration:none; color:white; font-weight:700; font-size:14px; box-shadow: 0 18px 30px rgba(0,0,0,0.25), inset 0 -6px 12px rgba(0,0,0,0.1);
+    transition: transform .12s ease, box-shadow .12s ease;
+    transform-style:preserve-3d; perspective:1000px;
+    position:relative;
+  }
+  .link-btn:active, .link-btn.touch-press { transform: translateY(8px) scale(.98); box-shadow: 0 6px 10px rgba(0,0,0,0.2), inset 0 -2px 6px rgba(0,0,0,0.06); }
+  .link-btn .icon{
+    width:56px; height:56px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+    background:rgba(255,255,255,0.12); backdrop-filter: blur(4px);
+    transform: translateZ(20px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.18), inset 0 -6px 12px rgba(255,255,255,0.06);
+  }
+  .btn-red{ background: linear-gradient(180deg, #ff6b6b, #ff3b3b); }
+  .btn-yellow{ background: linear-gradient(180deg, #ffdd57, #f6c43a); color:#222; }
+  .btn-green{ background: linear-gradient(180deg, #6ef08a, #2ecc71); }
+
+  .btn-label{ margin-top:8px; font-size:12px; text-align:center; display:block; width:100%; color:inherit; }
+
+  /* Simple GIF-like pulse behind buttons (CSS animation) */
+  .link-btn::before{
+    content:""; position:absolute; inset:0; border-radius:18px; z-index:0; opacity:.12;
+    background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.12), transparent 20%);
+    mix-blend-mode: overlay; pointer-events:none;
+  }
+
+  /* Bottom player */
+  .bottom{ height:20vh; background:var(--blue); display:flex; align-items:center; justify-content:center; }
+  .play-wrap{ width:96px; height:96px; border-radius:50%; background:linear-gradient(180deg,#fff,#e6f0ff); display:flex; align-items:center; justify-content:center; box-shadow: 0 18px 30px rgba(0,0,0,0.28); position:relative; }
+  .play-btn{
+    width:72px; height:72px; border-radius:50%; background:var(--blue); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:transform .12s ease;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35), inset 0 -6px 12px rgba(255,255,255,0.06);
+  }
+  .play-btn:active { transform: translateY(6px) scale(.98); }
+  .play-icon{ width:0; height:0; border-left:18px solid white; border-top:12px solid transparent; border-bottom:12px solid transparent; margin-left:4px; }
+
+  /* small player controls text */
+  .player-label{ position:absolute; bottom:-36px; left:50%; transform:translateX(-50%); font-size:12px; color:#fff; opacity:.9; }
+
+  /* responsive tweaks */
+  @media (max-width:420px){
+    .link-btn{ width:88px; height:88px; border-radius:14px; }
+    .icon{ width:48px; height:48px; border-radius:10px; }
+  }
+</style>
+</head>
+<body>
+  <div class="top" aria-label="Banner superior">
+    <div class="banner" role="img" aria-label="Banner de Cancún">
+      <!-- Usar la imagen subida llamada cancum.jpg -->
+      <img src="cancum.jpg" alt="Cancún - playa" id="bannerImg">
+    </div>
+  </div>
+
+  <main class="middle" aria-label="Sección principal con botones">
+    <div class="buttons-row" role="navigation" aria-label="Botones de redes">
+      <a class="link-btn btn-red" href="https://www.facebook.com/profile.php?id=100064235460977" target="_blank" rel="noopener noreferrer" aria-label="Ir a Facebook">
+        <div class="icon" aria-hidden="true">
+          <!-- simple facebook SVG icon -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 12C22 6.477 17.523 2 12 2S2 6.477 2 12c0 4.991 3.656 9.128 8.438 9.877v-6.99H7.898v-2.887h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562v1.875h2.773l-.443 2.887h-2.33v6.99C18.344 21.128 22 16.991 22 12z" fill="white"/>
+          </svg>
+        </div>
+        <span class="btn-label">Facebook</span>
+      </a>
+
+      <a class="link-btn btn-yellow" href="https://instagram.com/sergioj_dls" target="_blank" rel="noopener noreferrer" aria-label="Ir a Instagram">
+        <div class="icon" aria-hidden="true">
+          <!-- instagram-like SVG -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm5 6.5a4 4 0 100 8 4 4 0 000-8zm4.5-.9a1.1 1.1 0 11-2.2 0 1.1 1.1 0 012.2 0z" fill="#222"/>
+          </svg>
+        </div>
+        <span class="btn-label" style="color:#222">Instagram</span>
+      </a>
+
+      <a class="link-btn btn-green" href="https://wa.link/xzhim4" target="_blank" rel="noopener noreferrer" aria-label="Ir a WhatsApp">
+        <div class="icon" aria-hidden="true">
+          <!-- whatsapp SVG -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20.52 3.48A11.95 11.95 0 0012 0C5.373 0 .01 5.373 0 12a12 12 0 001.7 6.04L0 24l5.96-1.64A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12 0-3.2-1.24-6.19-3.48-8.52zM12 21.5c-1.72 0-3.4-.46-4.85-1.33l-.35-.21-3.54.97.94-3.45-.23-.36A9.5 9.5 0 012.5 12 9.5 9.5 0 0112 2.5 9.5 9.5 0 0121.5 12 9.5 9.5 0 0112 21.5z" fill="white"/>
+          </svg>
+        </div>
+        <span class="btn-label">WhatsApp</span>
+      </a>
+    </div>
+  </main>
+
+  <div class="bottom" aria-label="Reproductor de música">
+    <div class="play-wrap" role="region" aria-label="Reproductor">
+      <div class="play-btn" id="playBtn" role="button" tabindex="0" aria-pressed="false" aria-label="Reproducir música">
+        <div class="play-icon" aria-hidden="true"></div>
+      </div>
+      <div class="player-label">Reproducir: FANÁTICO - Lali</div>
+    </div>
+  </div>
+
+  <!-- Audio: por razones de copyright NO se incluye descarga desde YouTube.
+       Coloque el archivo mp3 obtenido legalmente en la misma carpeta y nombrearlo "fanatico.mp3". -->
+  <audio id="audioPlayer" preload="none">
+    <source src="fanatico.mp3" type="audio/mpeg">
+    <!-- Fallback tiny sound if no file is provided (short beep) -->
+    <source src="data:audio/mpeg;base64,//uQZAAAAAAAAAAAAAAAAAAAAAAAWGluZwAAAA8AAAACAAACcQCA...==" type="audio/mpeg">
+    Tu navegador no soporta audio.
+  </audio>
+
+<script>
+  // Touch/press simulation for the three buttons (adds class on touchstart)
+  document.querySelectorAll('.link-btn').forEach(btn=>{
+    btn.addEventListener('touchstart', ()=> btn.classList.add('touch-press'));
+    btn.addEventListener('touchend', ()=> btn.classList.remove('touch-press'));
+    btn.addEventListener('mousedown', ()=> btn.classList.add('touch-press'));
+    btn.addEventListener('mouseup', ()=> btn.classList.remove('touch-press'));
+  });
+
+  // Play button logic
+  const playBtn = document.getElementById('playBtn');
+  const audio = document.getElementById('audioPlayer');
+  let playing = false;
+  function updateAria(){
+    playBtn.setAttribute('aria-pressed', String(playing));
+  }
+  playBtn.addEventListener('click', async ()=>{
+    if(!playing){
+      try{
+        await audio.play();
+        playing = true;
+        playBtn.style.transform = 'translateY(6px) scale(.98)';
+      }catch(e){
+        // Autoplay may be blocked; show a prompt or require user interaction
+        console.warn('No se pudo reproducir automáticamente', e);
+      }
+    }else{
+      audio.pause();
+      audio.currentTime = 0;
+      playing = false;
+      playBtn.style.transform = '';
+    }
+    updateAria();
+  });
+  // allow keyboard activation
+  playBtn.addEventListener('keypress', (e)=>{ if(e.key === ' '|| e.key === 'Enter') playBtn.click(); });
+
+  // Accessibility: ensure the banner image fills but remains centered
+  window.addEventListener('resize', ()=>{
+    const img = document.getElementById('bannerImg');
+    if(window.innerWidth < 360) img.style.width = '140%';
+    else img.style.width = '120%';
+  });
+</script>
+</body>
+</html>
